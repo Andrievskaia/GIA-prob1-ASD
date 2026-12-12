@@ -1,3 +1,11 @@
+Здравствуйте, к пробнику плохо подготовилась, сдавать буду сам экзамен на другом устройстве, но к сожалению не успела его подготовить поэтому я без документации делала, из-за этого вышло очень плохо.
+Диаграмма там же где файл read me.
+
+
+
+
+
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
