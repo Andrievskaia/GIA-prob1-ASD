@@ -1,23 +1,37 @@
-import logo from './logo.svg';
+import React, {useRef, useState} from 'react';
 import './App.css';
+import Header from './components/Header';
+import Main from './views/Main';
+import Footer from './components/Footer';
+import Busket from './views/Busket';
+import Application from './views/Application';
+
 
 function App() {
+  const[page, setPage] = useState('Main')
+  const[setModalBox] = useState('none')
+
+   const refs = {
+      Footer: useRef(),
+      Main: {
+         Menu: useRef(),
+      }
+   }
+
+   const pages = {
+      Main: <Main ref={refs.Main}/>,
+      Busket: <Busket/>,
+      Application: <Application/>,
+  }
+
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Header setPage={setPage} setModalBox={setModalBox} refs={refs}/>
+      { pages[page] }
+      <div ref={refs.Footer}>
+        <Footer/>
+      </div>
     </div>
   );
 }
